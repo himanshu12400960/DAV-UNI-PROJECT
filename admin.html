@@ -469,6 +469,184 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* ─── FACULTY & TAB ENHANCEMENTS ─── */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid var(--panel-border);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--maroon);
+            color: var(--maroon);
+        }
+
+        .tab-btn.active {
+            background: var(--maroon);
+            color: white;
+            border-color: var(--maroon);
+            box-shadow: 0 4px 14px rgba(139, 26, 26, 0.25);
+        }
+
+        .primary-action-btn {
+            background: var(--maroon);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .primary-action-btn:hover {
+            background: var(--maroon-light);
+            transform: translateY(-1px);
+        }
+
+        .action-delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #DC2626;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .action-delete-btn:hover {
+            background: #DC2626;
+            color: white;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(26, 18, 16, 0.55);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: white;
+            width: 100%;
+            max-width: 520px;
+            border-radius: 20px;
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 32px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--maroon);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal-btn {
+            background: #F1F5F9;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .close-modal-btn:hover {
+            background: #E2E8F0;
+            color: var(--text-main);
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .modal-grid .full-width {
+            grid-column: span 2;
+        }
+
+        .modal-card select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            background: white;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .modal-card select:focus {
+            border-color: var(--maroon);
+            box-shadow: 0 0 0 3px rgba(139, 26, 26, 0.1);
+        }
+
+        .modal-alert {
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(239, 68, 68, 0.1);
+            color: #DC2626;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            display: none;
+        }
     </style>
 </head>
 
@@ -506,18 +684,26 @@
                 <h1>Administrative Oversight</h1>
                 <p id="currentDate">Real-time system health & analytics</p>
             </div>
-            <button class="logout-btn" onclick="logoutAdmin()">Secure Logout</button>
+            <div class="header-actions">
+                <button class="tab-btn active" id="tabVisitorsBtn" onclick="switchAdminTab('visitors')">
+                    <i class="fas fa-users"></i> Visitors
+                </button>
+                <button class="tab-btn" id="tabFacultyBtn" onclick="switchAdminTab('faculty')">
+                    <i class="fas fa-chalkboard-teacher"></i> Faculty Accounts
+                </button>
+                <button class="logout-btn" onclick="logoutAdmin()">Secure Logout</button>
+            </div>
         </header>
 
         <section class="stats-grid">
-            <div class="stat-card">
+            <div class="stat-card" style="cursor: pointer;" onclick="switchAdminTab('visitors')">
                 <div class="stat-icon"><i class="fas fa-users"></i></div>
                 <div class="stat-info">
                     <h3>Total Registered</h3>
                     <p id="totalCount">0</p>
                 </div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card" style="cursor: pointer;" onclick="switchAdminTab('visitors')">
                 <div class="stat-icon"><i class="fas fa-clock"></i></div>
                 <div class="stat-info">
                     <h3>Currently in Queue</h3>
@@ -531,17 +717,101 @@
                     <p id="topStation">None</p>
                 </div>
             </div>
+            <div class="stat-card" style="cursor: pointer;" onclick="switchAdminTab('faculty')">
+                <div class="stat-icon" style="background: rgba(184, 136, 42, 0.1); color: var(--gold);"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div class="stat-info">
+                    <h3>Faculty Accounts</h3>
+                    <p id="facultyCount">0</p>
+                </div>
+            </div>
         </section>
 
-        <div class="content-grid">
-            <!-- Master Visitor Table -->
+        <!-- 1. VISITORS DASHBOARD VIEW -->
+        <div id="visitorsView">
+            <div class="content-grid">
+                <!-- Master Visitor Table -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-clipboard-list"></i> Master Visitor Directory</h2>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="visitorSearch" placeholder="Search name or contact..."
+                                onkeyup="filterTable()">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Visitor</th>
+                                    <th>Contact / Address</th>
+                                    <th>Current Station</th>
+                                    <th>Purpose</th>
+                                    <th>Registration Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="visitorTableBody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Side Load Monitor -->
+                <div class="side-panel">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-chart-pie"></i> Departmental Load</h2>
+                        </div>
+                        <div id="deptLoadList">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <div class="panel" style="background: rgba(139, 26, 26, 0.03);">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-shield-alt"></i> System Health</h2>
+                        </div>
+                        <div class="sys-status">
+                            <span>Registration API</span>
+                            <div class="status-indicator" id="apiStatusText">
+                                <div id="healthApi" class="dot-green"></div> Operational
+                            </div>
+                        </div>
+                        <div class="sys-status">
+                            <span>Chatbot Engine</span>
+                            <div class="status-indicator" id="botStatusText">
+                                <div id="healthBot" class="dot-green"></div> Operational
+                            </div>
+                        </div>
+                        <div class="sys-status">
+                            <span>Database Stream</span>
+                            <div class="status-indicator" id="dbStatusText">
+                                <div id="healthDb" class="dot-green"></div> Synced
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. FACULTY MANAGEMENT VIEW -->
+        <div id="facultyView" style="display: none;">
             <div class="panel">
-                <div class="panel-header">
-                    <h2><i class="fas fa-clipboard-list"></i> Master Visitor Directory</h2>
-                    <div class="search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" id="visitorSearch" placeholder="Search name or contact..."
-                            onkeyup="filterTable()">
+                <div class="panel-header" style="flex-wrap: wrap; gap: 16px;">
+                    <div>
+                        <h2><i class="fas fa-chalkboard-teacher"></i> Faculty Account Directory</h2>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Create, oversee, and manage authorized faculty profiles for departmental stations</p>
+                    </div>
+                    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="facultySearch" placeholder="Search faculty name, email, department..." onkeyup="filterFacultyTable()">
+                        </div>
+                        <button class="primary-action-btn" onclick="openFacultyModal()">
+                            <i class="fas fa-user-plus"></i> Add Faculty Member
+                        </button>
                     </div>
                 </div>
 
@@ -549,57 +819,100 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Visitor</th>
-                                <th>Contact / Address</th>
-                                <th>Current Station</th>
-                                <th>Purpose</th>
-                                <th>Registration Time</th>
+                                <th>Faculty Member</th>
+                                <th>Department</th>
+                                <th>Email</th>
+                                <th>Contact</th>
+                                <th>Joined Date</th>
+                                <th style="text-align: right;">Action</th>
                             </tr>
                         </thead>
-                        <tbody id="visitorTableBody">
+                        <tbody id="facultyTableBody">
                             <!-- Populated via JS -->
                         </tbody>
                     </table>
                 </div>
             </div>
-
-            <!-- Side Load Monitor -->
-            <div class="side-panel">
-                <div class="panel">
-                    <div class="panel-header">
-                        <h2><i class="fas fa-chart-pie"></i> Departmental Load</h2>
-                    </div>
-                    <div id="deptLoadList">
-                        <!-- Populated via JS -->
-                    </div>
-                </div>
-
-                <div class="panel" style="background: rgba(139, 26, 26, 0.03);">
-                    <div class="panel-header">
-                        <h2><i class="fas fa-shield-alt"></i> System Health</h2>
-                    </div>
-                    <div class="sys-status">
-                        <span>Registration API</span>
-                        <div class="status-indicator" id="apiStatusText">
-                            <div id="healthApi" class="dot-green"></div> Operational
-                        </div>
-                    </div>
-                    <div class="sys-status">
-                        <span>Chatbot Engine</span>
-                        <div class="status-indicator" id="botStatusText">
-                            <div id="healthBot" class="dot-green"></div> Operational
-                        </div>
-                    </div>
-                    <div class="sys-status">
-                        <span>Database Stream</span>
-                        <div class="status-indicator" id="dbStatusText">
-                            <div id="healthDb" class="dot-green"></div> Synced
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </main>
+
+    <!-- 3. ADD FACULTY MODAL -->
+    <div id="facultyModal" class="modal-overlay" onclick="handleModalOverlayClick(event)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> New Faculty Account</h2>
+                <button type="button" class="close-modal-btn" onclick="closeFacultyModal()"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div id="facultyModalError" class="modal-alert"></div>
+
+            <form id="createFacultyForm" onsubmit="handleCreateFaculty(event)">
+                <div class="modal-grid">
+                    <div class="input-group full-width">
+                        <label>Full Name *</label>
+                        <input type="text" id="facName" placeholder="e.g. Dr. Rajesh Sharma" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Designation *</label>
+                        <select id="facDesignation" required>
+                            <option value="">Select Designation...</option>
+                            <option value="Dean">Dean</option>
+                            <option value="HOD">HOD (Head of Department)</option>
+                            <option value="Professor">Professor</option>
+                            <option value="Associate Professor">Associate Professor</option>
+                            <option value="Assistant Professor">Assistant Professor</option>
+                            <option value="Lecturer">Lecturer</option>
+                            <option value="Coordinator">Coordinator</option>
+                            <option value="Staff">Staff</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Department *</label>
+                        <select id="facDepartment" required>
+                            <option value="">Select Department...</option>
+                            <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Commerce & Management">Commerce & Management</option>
+                            <option value="Sciences & Mathematics">Sciences & Mathematics</option>
+                            <option value="Law">Law</option>
+                            <option value="Agriculture">Agriculture</option>
+                            <option value="Humanities">Humanities</option>
+                            <option value="Administration">Administration</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Email Address *</label>
+                        <input type="email" id="facEmail" placeholder="e.g. sharma@davuniversity.org" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="facPhone" placeholder="e.g. 9876543210">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password *</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="facPassword" placeholder="Minimum 6 characters" required>
+                            <i class="fas fa-eye toggle-password" onclick="togglePasswordVisibility('facPassword', this)"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="tab-btn" onclick="closeFacultyModal()">Cancel</button>
+                    <button type="submit" id="submitFacultyBtn" class="primary-action-btn">
+                        <i class="fas fa-check"></i> Create Account
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <script>
         // ── AUTHENTICATION ──
@@ -634,9 +947,34 @@
             location.reload();
         }
 
+        // ── NAVIGATION TABS ──
+        let currentTab = 'visitors';
+        function switchAdminTab(tab) {
+            currentTab = tab;
+            const visitorsBtn = document.getElementById('tabVisitorsBtn');
+            const facultyBtn = document.getElementById('tabFacultyBtn');
+            const visitorsView = document.getElementById('visitorsView');
+            const facultyView = document.getElementById('facultyView');
+
+            if (tab === 'visitors') {
+                visitorsBtn.classList.add('active');
+                facultyBtn.classList.remove('active');
+                visitorsView.style.display = 'block';
+                facultyView.style.display = 'none';
+            } else {
+                facultyBtn.classList.add('active');
+                visitorsBtn.classList.remove('active');
+                visitorsView.style.display = 'none';
+                facultyView.style.display = 'block';
+                loadFacultyData();
+            }
+        }
+
         // ── DATA ENGINE ──
         let allVisitors = [];
+        let allFaculty = [];
         const API_URL = "https://davu-online.onrender.com/api/visitors/";
+        const FACULTY_API_URL = "https://davu-online.onrender.com/api/faculty";
 
         async function loadData() {
             try {
@@ -694,6 +1032,7 @@
 
             // Initial load
             await loadData();
+            await loadFacultyData();
             updateStats();
             renderTable();
             renderDeptLoad();
@@ -701,6 +1040,7 @@
             // Refresh every 10s
             setInterval(async () => {
                 await loadData();
+                await loadFacultyData();
                 updateStats();
                 renderTable();
                 renderDeptLoad();
@@ -806,6 +1146,207 @@
                 const text = row.innerText.toLowerCase();
                 row.style.display = text.includes(q) ? '' : 'none';
             });
+        }
+
+        // ─── FACULTY MANAGEMENT FUNCTIONS ───
+        async function loadFacultyData() {
+            try {
+                const response = await fetch(FACULTY_API_URL);
+                if (response.ok) {
+                    const data = await response.json();
+                    allFaculty = Array.isArray(data) ? data : [];
+                    renderFacultyTable();
+                    updateFacultyStats();
+                }
+            } catch (err) {
+                console.error("Failed to load faculty accounts:", err);
+            }
+        }
+
+        function updateFacultyStats() {
+            const countEl = document.getElementById('facultyCount');
+            if (countEl) countEl.innerText = allFaculty.length;
+        }
+
+        function renderFacultyTable() {
+            const tbody = document.getElementById('facultyTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (allFaculty.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 48px; color: var(--text-muted);">
+                            <i class="fas fa-user-graduate" style="font-size: 36px; opacity: 0.3; margin-bottom: 12px; display: block;"></i>
+                            No faculty accounts found. Click <b>"Add Faculty Member"</b> above to register accounts.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            allFaculty.forEach(f => {
+                const initials = (f.name || "F")
+                    .split(" ")
+                    .filter(w => w.length > 0)
+                    .map(w => w[0])
+                    .slice(0, 2)
+                    .join("")
+                    .toUpperCase();
+
+                const dateObj = f.createdAt ? new Date(f.createdAt) : null;
+                const dateStr = dateObj ? dateObj.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' }) : "--";
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div class="visitor-name">
+                            <div class="table-avatar" style="display:flex; align-items:center; justify-content:center; font-weight:700; background:rgba(139,26,26,0.1); color:var(--maroon); font-size:13px;">
+                                ${initials}
+                            </div>
+                            <div>
+                                <div style="font-weight:700; color:var(--text-main);">${f.name}</div>
+                                <div style="font-size:12px; color:var(--text-muted);">${f.designation || "Faculty"}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status-badge" style="background: rgba(184, 136, 42, 0.12); color: var(--gold); font-size: 12px;">
+                            ${f.department || "General"}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="mailto:${f.email}" style="color: var(--maroon); text-decoration: none; font-weight: 600;">
+                            ${f.email}
+                        </a>
+                    </td>
+                    <td>
+                        <span style="font-weight: 600; color: var(--text-main); font-size: 13px;">
+                            ${f.phone || "--"}
+                        </span>
+                    </td>
+                    <td style="font-size: 13px; color: var(--text-muted);">
+                        ${dateStr}
+                    </td>
+                    <td style="text-align: right;">
+                        <button class="action-delete-btn" onclick="handleDeleteFaculty('${f._id}', '${(f.name || "Faculty").replace(/'/g, "\\'")}')" title="Delete Faculty Account">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterFacultyTable() {
+            const q = document.getElementById('facultySearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#facultyTableBody tr');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(q) ? '' : 'none';
+            });
+        }
+
+        function openFacultyModal() {
+            document.getElementById('facultyModal').style.display = 'flex';
+            document.getElementById('facultyModalError').style.display = 'none';
+            document.getElementById('facName').focus();
+        }
+
+        function closeFacultyModal() {
+            document.getElementById('facultyModal').style.display = 'none';
+            document.getElementById('createFacultyForm').reset();
+        }
+
+        function handleModalOverlayClick(e) {
+            if (e.target.id === 'facultyModal') {
+                closeFacultyModal();
+            }
+        }
+
+        async function handleCreateFaculty(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitFacultyBtn');
+            const errorBox = document.getElementById('facultyModalError');
+            errorBox.style.display = 'none';
+
+            const name = document.getElementById('facName').value.trim();
+            const designation = document.getElementById('facDesignation').value.trim();
+            const department = document.getElementById('facDepartment').value.trim();
+            const email = document.getElementById('facEmail').value.trim();
+            const phone = document.getElementById('facPhone').value.trim();
+            const password = document.getElementById('facPassword').value;
+
+            if (!name || !email || !password) {
+                errorBox.innerText = "Please fill in all required fields.";
+                errorBox.style.display = 'block';
+                return;
+            }
+
+            if (password.length < 6) {
+                errorBox.innerText = "Password must be at least 6 characters long.";
+                errorBox.style.display = 'block';
+                return;
+            }
+
+            const origText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Creating...`;
+
+            try {
+                const response = await fetch(`${FACULTY_API_URL}/signup`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        designation,
+                        department,
+                        email,
+                        phone,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || data.error || "Failed to create faculty account.");
+                }
+
+                alert(`✅ Faculty Account for "${name}" has been created successfully!\n\nEmail: ${email}`);
+                closeFacultyModal();
+                await loadFacultyData();
+
+            } catch (err) {
+                errorBox.innerText = err.message;
+                errorBox.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = origText;
+            }
+        }
+
+        async function handleDeleteFaculty(id, name) {
+            const confirmed = confirm(`Are you sure you want to permanently delete the faculty account for:\n\n"${name}"?\n\nThis faculty member will immediately lose access to the Faculty portal.`);
+            if (!confirmed) return;
+
+            try {
+                const response = await fetch(`${FACULTY_API_URL}/${id}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.message || "Failed to delete account");
+                }
+
+                await loadFacultyData();
+            } catch (err) {
+                alert("❌ Error deleting faculty: " + err.message);
+            }
         }
     </script>
 </body>
